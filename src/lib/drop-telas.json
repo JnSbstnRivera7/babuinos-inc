@@ -1,0 +1,314 @@
+{
+  "all-cats-are-beautiful": {
+    "tela": "#131313",
+    "pinzas": [
+      [
+        0.3,
+        0.909
+      ],
+      [
+        0.7,
+        0.917
+      ]
+    ]
+  },
+  "asian-tengu-mask": {
+    "tela": "#462f25",
+    "pinzas": [
+      [
+        0.3,
+        0.92
+      ],
+      [
+        0.7,
+        0.921
+      ]
+    ]
+  },
+  "babuinos-lila": {
+    "tela": "#cebedb",
+    "pinzas": [
+      [
+        0.3,
+        0.918
+      ],
+      [
+        0.7,
+        0.919
+      ]
+    ]
+  },
+  "base-arena-paramo": {
+    "tela": "#ddd5c5",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.918
+      ]
+    ]
+  },
+  "base-hueso-neblina": {
+    "tela": "#dfd7c5",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.918
+      ]
+    ]
+  },
+  "base-papiro": {
+    "tela": "#eeedf0",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.918
+      ]
+    ]
+  },
+  "base-pardo-tostado": {
+    "tela": "#4a3628",
+    "pinzas": [
+      [
+        0.3,
+        0.914
+      ],
+      [
+        0.7,
+        0.917
+      ]
+    ]
+  },
+  "base-tinta-explorador": {
+    "tela": "#181818",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.918
+      ]
+    ]
+  },
+  "base-vino-cordillera": {
+    "tela": "#460d17",
+    "pinzas": [
+      [
+        0.3,
+        0.91
+      ],
+      [
+        0.7,
+        0.909
+      ]
+    ]
+  },
+  "brave-dog": {
+    "tela": "#232325",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.917
+      ]
+    ]
+  },
+  "california-rasta-kid": {
+    "tela": "#263630",
+    "pinzas": [
+      [
+        0.3,
+        0.912
+      ],
+      [
+        0.7,
+        0.931
+      ]
+    ]
+  },
+  "doberman-sangre": {
+    "tela": "#181818",
+    "pinzas": [
+      [
+        0.3,
+        0.899
+      ],
+      [
+        0.7,
+        0.917
+      ]
+    ]
+  },
+  "eternal-beauty": {
+    "tela": "#101010",
+    "pinzas": [
+      [
+        0.3,
+        0.914
+      ],
+      [
+        0.7,
+        0.914
+      ]
+    ]
+  },
+  "football-freedom": {
+    "tela": "#d3c3ae",
+    "pinzas": [
+      [
+        0.3,
+        0.908
+      ],
+      [
+        0.7,
+        0.905
+      ]
+    ]
+  },
+  "free-palestine": {
+    "tela": "#0f0f0f",
+    "pinzas": [
+      [
+        0.3,
+        0.916
+      ],
+      [
+        0.7,
+        0.914
+      ]
+    ]
+  },
+  "free-palestine-victoria": {
+    "tela": "#151515",
+    "pinzas": [
+      [
+        0.3,
+        0.915
+      ],
+      [
+        0.7,
+        0.918
+      ]
+    ]
+  },
+  "guardian-navy": {
+    "tela": "#131c2a",
+    "pinzas": [
+      [
+        0.3,
+        0.915
+      ],
+      [
+        0.7,
+        0.915
+      ]
+    ]
+  },
+  "hanya-mask": {
+    "tela": "#0f0f0f",
+    "pinzas": [
+      [
+        0.3,
+        0.906
+      ],
+      [
+        0.7,
+        0.911
+      ]
+    ]
+  },
+  "luna-bicicleta": {
+    "tela": "#383836",
+    "pinzas": [
+      [
+        0.3,
+        0.909
+      ],
+      [
+        0.7,
+        0.912
+      ]
+    ]
+  },
+  "our-lady-doom": {
+    "tela": "#ded6c4",
+    "pinzas": [
+      [
+        0.3,
+        0.906
+      ],
+      [
+        0.7,
+        0.913
+      ]
+    ]
+  },
+  "rottweiler": {
+    "tela": "#ececee",
+    "pinzas": [
+      [
+        0.3,
+        0.922
+      ],
+      [
+        0.7,
+        0.914
+      ]
+    ]
+  },
+  "survival-of-the-fittest": {
+    "tela": "#101010",
+    "pinzas": [
+      [
+        0.3,
+        0.914
+      ],
+      [
+        0.7,
+        0.911
+      ]
+    ]
+  },
+  "vinland-saga": {
+    "tela": "#b5b3b1",
+    "pinzas": [
+      [
+        0.3,
+        0.91
+      ],
+      [
+        0.7,
+        0.914
+      ]
+    ]
+  },
+  "wear-your-attitude": {
+    "tela": "#141414",
+    "pinzas": [
+      [
+        0.3,
+        0.913
+      ],
+      [
+        0.7,
+        0.912
+      ]
+    ]
+  }
+}

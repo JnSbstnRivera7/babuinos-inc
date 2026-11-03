@@ -82,6 +82,40 @@ el home no se toca (ver decisiones).
   y se copian a `COLLAGE_DISENOS` las zonas que imprime.
 - La imagen de compartir es un archivo fijo, `src/app/pocillos/opengraph-image.jpg`.
 
+### `/selva` — toda la ropa colgada en la selva de cemento (rama `drop-selva`, 3-nov)
+
+Página en 3D (three.js) con las 24 piezas **por secciones**, en el orden de `COLECCIONES`:
+Expedición y Fundadores cuelgan de un tendedero arriba, separadas por una columna de concreto con
+el nombre de la sección en esténcil; las Básicas cuelgan de otro tendedero abajo y el recorrido
+baja al final y vuelve por ellas. Cada sección abre con su portada, tiene su luz (atardecer, hora
+azul, mañana) y un índice a la derecha (en computador) para saltar entre secciones.
+**No la enlaza nada todavía** (lo decide Juan, en PENDIENTES).
+
+- Al llegar a cada estampada: se abren las pinzas, flota hacia la cámara, gira y la espalda se
+  pinta en pasadas de aerosol; vuelve a la cuerda y las pinzas se cierran de golpe. Las básicas
+  cuelgan en algodón crudo y el tinte sube desde el ruedo. Ambiente: el viento sopla más fuerte
+  cuanto más rápido se baja, en computador el cursor mueve la cámara y sopla sobre la ropa, el
+  fondo se desenfoca cuando una camiseta flota, haces de luz y polvo.
+- Código: `src/app/selva/page.tsx` y `src/components/selva/` (`SelvaDrop.tsx`: tramos, scroll,
+  textos e índice; `escena.ts`: la escena; `selva.module.css`), con los datos en
+  `src/lib/selva.ts` (secciones y tramos: lo leen igual la página y la cámara).
+- Fotos: `py -I scripts/preparar_drop.py` recorta todas las de `public/brand/products` con
+  transparencia y alineadas por el cuello en `public/brand/drop/`, en tres tamaños: 1024 (la que
+  flota), `-m` 512 y `-s` 256 (colgadas, computador y celular; solo el frente). Escribe el color
+  de cada tela en `src/lib/drop-telas.json`. Excepciones del recorte: las básicas claras usan la
+  silueta de la Tinta Explorador, California Rasta Kid va por brillo, Vinland Saga por textura,
+  y a las prendas claras (Rottweiler) no se les quitan los blancos. Pieza sin preparar no cuelga.
+- La foto grande se baja solo para la pieza en turno y sus vecinas, y se suelta al alejarse.
+- three.js se baja SOLO en esta ruta, por import dinámico, y solo si hay WebGL y nadie pidió
+  reducir el movimiento; si no, los mismos tramos se ven como página normal con la foto de cada pieza.
+- "Ver ficha" va con `LinkPorIntencion`: los 24 textos están fijos en pantalla (ocultos) y con el
+  `Link` normal se precargaban las 24 fichas al entrar (346 KB).
+- Peso con `next start` (3-nov): celular 1,76 MB y computador 2,18 MB; JS 1057 KB en crudo (el
+  paquete de la escena con three, ~515 KB, solo aquí). La tienda no cambia: 578 KB de JS.
+- **Para verla moverse, el panel del navegador no sirve** (no corre frames): `node
+  scripts/grabar-selva.mjs http://localhost:3063/selva salida.mp4 movil` graba el recorrido con un
+  Chrome sin ventana que sí dibuja WebGL; el guion sale solo de las portadas de la página.
+
 ### Añadir piezas
 
 Las fotos entran con `scripts/ingest_camisas.py`, que parte las láminas de

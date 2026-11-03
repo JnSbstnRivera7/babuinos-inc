@@ -1,0 +1,291 @@
+/* /selva: el lienzo 3D fijo detrás y los textos encima.
+   Sin 3D (movimiento reducido, o un equipo sin WebGL) la página queda como una
+   página normal sobre el wallpaper del sitio, con la foto de cada pieza. */
+
+.raiz {
+  position: relative;
+}
+
+.lienzo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+
+/* Un velo abajo y a la izquierda para que el texto se lea sobre la escena. */
+.velo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 52%, rgba(12, 9, 14, 0.62) 100%),
+    linear-gradient(90deg, rgba(12, 9, 14, 0.5) 0%, transparent 46%);
+}
+
+/* Sin 3D: cada tramo es una sección normal, centrada como el resto del sitio. */
+.tramo {
+  position: relative;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 3rem clamp(1.25rem, 5vw, 2rem);
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .tramo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .entrada,
+  .portada,
+  .salida {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portada {
+  padding-top: 5rem;
+}
+
+.texto {
+  max-width: 34rem;
+}
+
+.foto {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  justify-self: center;
+}
+
+/* El índice de secciones, a la derecha. */
+.indice {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.indice ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--color-cream) 62%, transparent);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  transition: color 0.3s ease;
+}
+
+.indice button:hover,
+.indice button[aria-current] {
+  color: var(--color-cream);
+}
+
+.indiceNumero {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+
+.indiceNombre {
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.indice button[aria-current] .indiceNumero {
+  color: var(--accent);
+}
+
+.indice button::after {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.45;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.indice button[aria-current]::after {
+  width: 2.4rem;
+  opacity: 1;
+  background: var(--accent);
+}
+
+/* ─── Con 3D ─── */
+.tres .lienzo,
+.tres .velo {
+  display: block;
+}
+
+.tres.lista .lienzo {
+  opacity: 1;
+}
+
+.tres .indice {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tres .tramo {
+  display: block;
+  max-width: none;
+  height: 125svh;
+  padding: 0;
+}
+
+.tres .basica {
+  height: 110svh;
+}
+
+.tres .portada {
+  height: 95svh;
+}
+
+.tres .entrada {
+  height: 110svh;
+}
+
+.tres .salida {
+  height: 130svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.tres .texto {
+  position: fixed;
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  bottom: clamp(1.5rem, 9vh, 5.5rem);
+  opacity: 0;
+  visibility: hidden;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.tres .entrada .texto {
+  bottom: auto;
+  top: clamp(6.5rem, 24vh, 13rem);
+}
+
+.tres .portada .texto {
+  bottom: auto;
+  top: clamp(7rem, 30vh, 16rem);
+}
+
+/* El cierre va pegado a su tramo: cuando llega el footer, se va con él.
+   Arriba, sobre el cielo: los tendederos quedan en la parte de abajo del cuadro. */
+.tres .salida .texto {
+  position: sticky;
+  top: 24vh;
+  left: auto;
+  bottom: auto;
+  text-align: center;
+  margin-top: 20vh;
+}
+
+.tres .foto {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .indice {
+    display: none;
+  }
+
+  .tres .tramo {
+    height: 120svh;
+  }
+
+  .tres .basica {
+    height: 105svh;
+  }
+
+  .tres .portada {
+    height: 90svh;
+  }
+
+  /* Abajo el sitio pone el botón de música, el de WhatsApp y la píldora de
+     instalar: el texto va por encima, y sin la descripción (está en la ficha). */
+  .tres .texto {
+    left: 1rem;
+    right: 1rem;
+    bottom: 8.5rem;
+    max-width: none;
+  }
+
+  .tres .entrada .texto,
+  .tres .portada .texto {
+    top: 6rem;
+  }
+
+  .tres .desc {
+    display: none;
+  }
+
+  .velo {
+    background: linear-gradient(180deg, transparent 45%, rgba(12, 9, 14, 0.72) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tres .lienzo,
+  .tres .velo {
+    display: none;
+  }
+
+  .tres .indice {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .tres .tramo,
+  .tres .entrada,
+  .tres .portada,
+  .tres .basica,
+  .tres .salida {
+    display: grid;
+    max-width: 72rem;
+    height: auto;
+    padding: 3rem clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .tres .texto,
+  .tres .salida .texto {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .tres .foto {
+    display: block;
+  }
+}

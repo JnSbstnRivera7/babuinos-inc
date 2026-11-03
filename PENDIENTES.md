@@ -15,6 +15,12 @@ Estado: **en vivo** en https://babuinos-inc.vercel.app con las 24 piezas del cat
 
 ## 🔴 Tú tienes la pelota (nadie más puede hacerlo)
 
+- [ ] **`/selva` (3-nov): toda la ropa colgada en la selva de cemento, por secciones — ¿sale?**
+      Está hecha y medida en la rama `drop-selva` (carpeta aparte `C:\Claude Code\BABUINOS-DROP`),
+      con commit local y **sin push** (no está en `main`). Decidir: (1) si se publica; (2) dónde se
+      enlaza —menú, home o solo por enlace para redes—, hoy no la enlaza nada; (3) Vinland Saga está
+      (Juan pidió todas las estampadas), con la misma duda de la obra que tiene en la tienda: si sale
+      del catálogo, sale sola de aquí. Videos del recorrido en `MATERIAL/SELVA`. Detalle en HANDOFF §2.
 - [ ] **Pocillos (`/pocillos`, 29-oct): cuatro cosas por confirmar.** La página está hecha con lo
       que había en `MATERIAL/Pocillos`. (1) Los **seis colores y sus nombres** salen de las fotos
       (azul marino, azul cielo, amarillo, verde menta, verde bosque y negro); el spot muestra además
