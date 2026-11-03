@@ -106,7 +106,12 @@ está en el sitemap y lleva noindex. **No ponerla en robots.txt**: ese archivo l
   flota), `-m` 512 y `-s` 256 (colgadas, computador y celular; solo el frente). Escribe el color
   de cada tela en `src/lib/drop-telas.json`. Excepciones del recorte: las básicas claras usan la
   silueta de la Tinta Explorador, California Rasta Kid va por brillo, Vinland Saga por textura,
-  y a las prendas claras (Rottweiler) no se les quitan los blancos. Pieza sin preparar no cuelga.
+  y a las prendas claras (Rottweiler) no se les quitan los blancos. En las oscuras, además del halo,
+  sale la sombra gris que algunos mockups dejan pegada al ruedo y las mangas (`quitar_filo_claro`:
+  lo claro y sin color que toca la orilla, hasta 40 px), y la etiqueta BABUINOS del cuello se
+  devuelve (`devolver_cuello`): queda a menos de 15 px del escote y la limpieza la borraba. Para
+  revisar un recorte, mirarlo grande sobre fondo oscuro: a 512 px el filo no se ve. Pieza sin
+  preparar no cuelga.
 - La foto grande se baja solo para la pieza en turno y sus vecinas, y se suelta al alejarse.
 - three.js se baja SOLO en esta ruta, por import dinámico, y solo si hay WebGL y nadie pidió
   reducir el movimiento; si no, los mismos tramos se ven como página normal con la foto de cada pieza.

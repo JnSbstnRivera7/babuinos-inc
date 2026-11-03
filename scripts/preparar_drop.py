@@ -14,7 +14,8 @@ Uso:  py -I scripts/preparar_drop.py              (todas las que tienen fotos)
 
 El recorte sigue el metodo del visor 3D (BABUINOS-3D/tools/preparar.py): relleno
 desde el borde con tolerancia baja, solo la pieza del centro, sin huecos, y en las
-prendas oscuras se quita el halo claro de la sombra. Las mismas excepciones:
+prendas oscuras se quita el halo claro de la sombra y el contorno gris que traen
+algunos mockups. Las mismas excepciones:
 las basicas claras usan la silueta de la Tinta Explorador y California Rasta Kid
 se recorta por brillo. Vinland Saga, gris lavado sobre gris, se recorta por textura.
 """
@@ -152,6 +153,44 @@ def quitar_filo_blanco(im, m, banda=5):
     return cv2.morphologyEx(out, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
 
+def quitar_filo_claro(im, m, margen=70, alcance=40):
+    """El contorno o la sombra gris clara que algunos mockups dejan pegada al ruedo
+    y a las mangas (Eternal Beauty, Wear Your Attitude, Free Palestine...): no es
+    blanca, asi que no la saca quitar_filo_blanco, y llega a tener 20 px, mas de lo
+    que alcanza quitar_halo. En una prenda oscura, lo mucho mas claro que la tela y
+    casi sin color que se toca con el contorno no es tela. Un estampado claro queda
+    a salvo mientras haya tela oscura entre el y la orilla."""
+    o = np.asarray(im, dtype=np.int16)
+    lum = np.asarray(im.convert("L"), dtype=np.int16)
+    dentro = m > 128
+    tela = np.median(lum[cv2.erode(m, np.ones((3, 3), np.uint8), iterations=20) > 128])
+    dist = cv2.distanceTransform(dentro.astype(np.uint8), cv2.DIST_L2, 3)
+    claro = dentro & (lum > tela + margen) & ((o.max(-1) - o.min(-1)) < 40) & (dist < alcance)
+    _, lab = cv2.connectedComponents(claro.astype(np.uint8))
+    pegado = set(np.unique(lab[claro & (dist <= 2)])) - {0}
+    out = m.copy()
+    out[np.isin(lab, list(pegado))] = 0
+    return cv2.morphologyEx(out, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+
+
+def devolver_cuello(m0, m, ancho=0.2, alto=0.16):
+    """La etiqueta BABUINOS del cuello es blanca y queda a menos de 15 px del
+    escote, asi que quitar_halo, quitar_filo_blanco y quitar_filo_claro la
+    confunden con fondo. En el centro de arriba de la prenda se devuelve lo que
+    esos pasos quitaron, salvo lo que toca la orilla: eso si era fondo."""
+    ys, xs = np.nonzero(m0 > 128)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    yy, xx = np.mgrid[0:m0.shape[0], 0:m0.shape[1]]
+    caja = (yy < y0 + alto * (y1 - y0)) & (np.abs(xx - (x0 + x1) / 2) < ancho * (x1 - x0))
+    quitado = caja & (m0 > 128) & (m <= 128)
+    orilla = (m0 > 128) & ~(cv2.erode(m0, np.ones((3, 3), np.uint8), iterations=2) > 128)
+    _, lab = cv2.connectedComponents(quitado.astype(np.uint8))
+    tocan = set(np.unique(lab[quitado & orilla])) - {0}
+    out = m.copy()
+    out[quitado & ~np.isin(lab, list(tocan))] = 255
+    return out
+
+
 def mascara(slug, lado, im):
     if slug in POR_BRILLO:
         return mascara_brillo(im)
@@ -169,9 +208,11 @@ def mascara(slug, lado, im):
         # hasta la orilla): lo muy claro puede ser tela o estampado. Solo el relleno
         # fino, como en el visor. Los parches blancos solo estorbaban en las oscuras.
         return cv2.erode(simple, np.ones((3, 3), np.uint8), iterations=2)
-    m = mascara_fondo(im, tol)
-    m = quitar_halo(im, m)
+    m0 = mascara_fondo(im, tol)
+    m = quitar_halo(im, m0)
     m = quitar_filo_blanco(im, m)
+    m = quitar_filo_claro(im, m)
+    m = devolver_cuello(m0, m)
     return cv2.erode(m, np.ones((3, 3), np.uint8), iterations=2)   # el ultimo filo de sombra
 
 
