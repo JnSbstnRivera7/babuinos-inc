@@ -9,6 +9,7 @@ const DESCRIPCION =
 export const metadata: Metadata = {
   title: "Selva de cemento — Babuinos Inc",
   description: DESCRIPCION,
+  robots: { index: false },
   openGraph: {
     title: "Selva de cemento — Babuinos Inc",
     description: DESCRIPCION,
@@ -20,8 +21,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * /selva — el tendedero en la selva de cemento. No está enlazada desde el menú
- * todavía: es Juan quien decide dónde entra (y si reemplaza algo del home).
+ * /selva — el tendedero en la selva de cemento. Es un easter egg (lo pidió
+ * Juan): solo se llega escribiendo la ruta. Nada la enlaza, no está en el
+ * sitemap y no sale en buscadores; tampoco va en robots.txt, que lo lee
+ * cualquiera.
  */
 export default function SelvaPage() {
   return (

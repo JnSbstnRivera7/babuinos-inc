@@ -15,12 +15,6 @@ Estado: **en vivo** en https://babuinos-inc.vercel.app con las 24 piezas del cat
 
 ## 🔴 Tú tienes la pelota (nadie más puede hacerlo)
 
-- [ ] **`/selva` (3-nov): toda la ropa colgada en la selva de cemento, por secciones — ¿sale?**
-      Está hecha y medida en la rama `drop-selva` (carpeta aparte `C:\Claude Code\BABUINOS-DROP`),
-      con commit local y **sin push** (no está en `main`). Decidir: (1) si se publica; (2) dónde se
-      enlaza —menú, home o solo por enlace para redes—, hoy no la enlaza nada; (3) Vinland Saga está
-      (Juan pidió todas las estampadas), con la misma duda de la obra que tiene en la tienda: si sale
-      del catálogo, sale sola de aquí. Videos del recorrido en `MATERIAL/SELVA`. Detalle en HANDOFF §2.
 - [ ] **Pocillos (`/pocillos`, 29-oct): cuatro cosas por confirmar.** La página está hecha con lo
       que había en `MATERIAL/Pocillos`. (1) Los **seis colores y sus nombres** salen de las fotos
       (azul marino, azul cielo, amarillo, verde menta, verde bosque y negro); el spot muestra además
@@ -101,7 +95,8 @@ final).
       nombrando la obra, y no se puede disimular: la prenda lleva el título impreso al
       pecho y a toda la espalda, así que cambiarle el nombre en la tienda no descarta
       nada, sólo lo esconde del catálogo. Las otras tres ya son **Our Lady Doom**,
-      **Survival of the Fittest** (frase de uso común) y **Vuelo Nocturno**.
+      **Survival of the Fittest** (frase de uso común) y **Vuelo Nocturno**. También cuelga
+      en `/selva`, que lee el mismo catálogo: si se retira de la tienda, desaparece de las dos.
 - [ ] **La fecha del próximo drop** está en `2026-11-15` (`DropCountdown.tsx`). Dijiste
       "15 de octubre" pero esa fecha ya había pasado, así que asumí noviembre.
 - [ ] **¿Refrescamos las fotos de Fundadores?** Las láminas nuevas de esa carpeta son
@@ -227,6 +222,10 @@ utilidades `blur-*` componen `filter` por variable y no se dejan pisar por varia
 
 ## ✅ Cerrado
 
+- [x] **`/selva`, easter egg en vivo** (3-nov): toda la ropa colgada en la selva de cemento, en 3D
+      y por secciones. Juan decidió que no la enlace nada: solo se llega escribiendo `/selva`. Está
+      fuera del sitemap y lleva noindex; no va en robots.txt, que lo lee cualquiera. Detalle en
+      HANDOFF §2 y videos del recorrido en `MATERIAL/SELVA`.
 - [x] **Easter egg jugable, con entrada desde la tienda** (4-sep al 8-sep):
       **Babuinos The Video Game** en repo y deploy propios
       (https://babuinos-the-video-game.vercel.app), con el icono del babuino en pixel

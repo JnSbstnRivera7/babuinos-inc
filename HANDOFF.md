@@ -13,8 +13,9 @@ Casi cada párrafo de la sección de trampas es un error que ya se pagó con hor
 ## 0. Estado, en una frase
 
 Tienda en vivo con **24 piezas** repartidas en tres tandas, catálogo en código,
-checkout por WhatsApp y panel `/admin`. Lo último desplegado: el 19-oct, con
-Next 16.4.2 y el JS de la tienda en 572 KB (`git log` dice el commit).
+checkout por WhatsApp y panel `/admin`. Lo último desplegado: el 3-nov, el
+easter egg `/selva`, con Next 16.4.2 y el JS de la tienda en 578 KB (`git log`
+dice el commit).
 
 - 🌐 https://babuinos-inc.vercel.app
 - 💻 https://github.com/JnSbstnRivera7/babuinos-inc
@@ -82,14 +83,15 @@ el home no se toca (ver decisiones).
   y se copian a `COLLAGE_DISENOS` las zonas que imprime.
 - La imagen de compartir es un archivo fijo, `src/app/pocillos/opengraph-image.jpg`.
 
-### `/selva` — toda la ropa colgada en la selva de cemento (rama `drop-selva`, 3-nov)
+### `/selva` — toda la ropa colgada en la selva de cemento (easter egg, en vivo desde el 3-nov)
 
 Página en 3D (three.js) con las 24 piezas **por secciones**, en el orden de `COLECCIONES`:
 Expedición y Fundadores cuelgan de un tendedero arriba, separadas por una columna de concreto con
 el nombre de la sección en esténcil; las Básicas cuelgan de otro tendedero abajo y el recorrido
 baja al final y vuelve por ellas. Cada sección abre con su portada, tiene su luz (atardecer, hora
 azul, mañana) y un índice a la derecha (en computador) para saltar entre secciones.
-**No la enlaza nada todavía** (lo decide Juan, en PENDIENTES).
+**Es un easter egg** (lo decidió Juan): solo se llega escribiendo `/selva`. Nada la enlaza, no
+está en el sitemap y lleva noindex. **No ponerla en robots.txt**: ese archivo lo lee cualquiera.
 
 - Al llegar a cada estampada: se abren las pinzas, flota hacia la cámara, gira y la espalda se
   pinta en pasadas de aerosol; vuelve a la cuerda y las pinzas se cierran de golpe. Las básicas
