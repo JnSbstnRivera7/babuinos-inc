@@ -29,6 +29,18 @@ export const PAGINA_CERRADA = `<!doctype html>
 <link rel="preload" as="image" href="/cerrado/404-fondo.webp">
 <link rel="preload" as="image" href="/cerrado/404-movil.webp" media="(max-width: 640px)">
 <link rel="preload" as="image" href="/cerrado/404.webp" media="(min-width: 641px)">
+<link rel="preload" as="image" href="/cerrado/babuino-corre.webp">
+<script>
+  // Antes de pintar: la intro "Sin internet" sale una vez por sesión y nunca con
+  // "reducir movimiento". Decidirlo aquí evita que asome un instante y se vaya.
+  (function () {
+    var visto = false;
+    try { visto = sessionStorage.getItem("bbn_intro") === "1"; } catch (e) {}
+    if (visto || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("sin-intro");
+    }
+  })();
+</script>
 <style>
   :root { color-scheme: dark; --crema: #f3e9e2; --oro: #cda214; --tinta: #1e2021; }
   * { box-sizing: border-box; }
@@ -138,12 +150,90 @@ export const PAGINA_CERRADA = `<!doctype html>
   #entrar { border: 0; background: var(--oro); color: var(--tinta); }
   #entrar:disabled { opacity: 0.6; cursor: progress; }
   .acciones button:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+  /* ── Intro "Sin internet": la pantalla del dinosaurio del navegador, con el
+     babuino del juego (public/cerrado/babuino-corre.webp, 7 cuadros de 199 px)
+     corriendo en gris. A los 3 s falla la imagen y aparece el 404. ── */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #fff;
+    color: #202124;
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    cursor: pointer;
+  }
+  html.sin-intro .intro { display: none; }
+  .intro-caja { width: min(560px, 100%); }
+  .escena { position: relative; height: 92px; overflow: hidden; }
+  .babuino {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 100px;
+    height: 71px;
+    background: url("/cerrado/babuino-corre.webp") 0 0 / 700px 71px no-repeat;
+    filter: grayscale(1) contrast(1.15) brightness(0.85);
+    image-rendering: pixelated;
+  }
+  .suelo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12px;
+    border-top: 2px solid #535353;
+    background: radial-gradient(circle, #535353 1.2px, transparent 1.6px) 0 4px / 23px 7px repeat-x;
+  }
+  .intro.corriendo .babuino { animation: correr 0.6s steps(7) infinite; }
+  .intro.corriendo .suelo { animation: suelo 0.45s linear infinite; }
+  @keyframes correr { to { background-position: -700px 0; } }
+  @keyframes suelo { to { background-position: -23px 4px; } }
+  .intro-titulo { margin: 22px 0 10px; font-size: 24px; font-weight: 500; line-height: 1.25; }
+  .intro p, .intro ul { margin: 0 0 8px; color: #5f6368; }
+  .intro ul { padding-left: 22px; }
+  .intro .reconectando::after { content: ""; animation: puntos 1.2s steps(4) infinite; }
+  @keyframes puntos { 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  .intro .codigo { margin-top: 16px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  /* El navegador también tiene su versión oscura. */
+  @media (prefers-color-scheme: dark) {
+    .intro { background: #202124; color: #e8eaed; }
+    .intro p, .intro ul { color: #9aa0a6; }
+    .babuino { filter: grayscale(1) contrast(1.1) brightness(1.35); }
+    .suelo { border-top-color: #9aa0a6; background-image: radial-gradient(circle, #9aa0a6 1.2px, transparent 1.6px); }
+  }
+  /* La salida: la pantalla "falla" (sacudón e inversión) y se va. */
+  .intro.saliendo { animation: falla 0.6s linear forwards; pointer-events: none; }
+  @keyframes falla {
+    0% { transform: none; filter: none; opacity: 1; }
+    15% { transform: translateX(-8px) skewX(-6deg); filter: invert(1); }
+    30% { transform: translateX(6px); filter: none; }
+    45% { transform: translateX(-4px) skewX(4deg); filter: invert(1) hue-rotate(120deg); }
+    60% { transform: none; filter: none; opacity: 1; }
+    100% { opacity: 0; }
+  }
+
   .sacude { animation: sacude 0.35s ease; }
   @keyframes sacude { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
   @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-caja">
+    <div class="escena"><div class="babuino"></div><div class="suelo"></div></div>
+    <p class="intro-titulo">Sin conexión a Internet</p>
+    <p>Prueba lo siguiente:</p>
+    <ul>
+      <li>Comprobar los cables de red, el módem y el router</li>
+      <li>Volver a conectarte a una red Wi-Fi</li>
+    </ul>
+    <p class="reconectando">Reconectando</p>
+    <p class="codigo">ERR_INTERNET_DISCONNECTED</p>
+  </div>
+</div>
 <div class="fondo" aria-hidden="true"></div>
 <header>
   <button class="logo" type="button" id="abrir" aria-label="Babuinos Inc">
@@ -182,6 +272,25 @@ export const PAGINA_CERRADA = `<!doctype html>
   }
   if (window.caches) {
     caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+  }
+
+  // Intro "Sin internet": el babuino arranca a correr, a los 3 s la pantalla
+  // falla y queda el 404. Un toque o una tecla la saltan.
+  var intro = document.getElementById("intro");
+  if (intro && !document.documentElement.classList.contains("sin-intro")) {
+    try { sessionStorage.setItem("bbn_intro", "1"); } catch (e) {}
+    var arranca, termina;
+    var salir = function () {
+      clearTimeout(arranca);
+      clearTimeout(termina);
+      if (intro.classList.contains("saliendo")) return;
+      intro.classList.add("saliendo");
+      setTimeout(function () { intro.remove(); }, 650);
+    };
+    arranca = setTimeout(function () { intro.classList.add("corriendo"); }, 350);
+    termina = setTimeout(salir, 3000);
+    intro.addEventListener("click", salir);
+    document.addEventListener("keydown", salir, { once: true });
   }
 
   var dialogo = document.getElementById("acceso");
