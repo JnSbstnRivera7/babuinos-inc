@@ -1,7 +1,13 @@
 /**
  * La página que ve el público desde el 5-dic-2026 en CUALQUIER ruta de la
- * tienda: el verde de la marca, el cartel de "404 Not Found" en grafiti y el
- * logo arriba a la izquierda. El logo es la puerta: al tocarlo pide la clave.
+ * tienda: el cartel de "404 Not Found" en grafiti y el logo arriba a la
+ * izquierda. El logo es la puerta: al tocarlo pide la clave.
+ *
+ * La imagen llena la pantalla sin recortarse (pedido de Juan): va entera, con
+ * los bordes desvanecidos, sobre la misma escena desenfocada y teñida del verde
+ * de la marca. A pantalla completa de verdad, en un celular vertical se perdía
+ * medio letrero. El fondo es una miniatura ya desenfocada (2 KB) que el
+ * navegador estira: no hay filtro en vivo que cueste batería.
  *
  * Es HTML suelto y no una página de React a propósito: el proxy la devuelve
  * directo, sin el layout de la tienda (que trae el WhatsApp flotante, la
@@ -20,11 +26,13 @@ export const PAGINA_CERRADA = `<!doctype html>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06302d">
 <link rel="icon" type="image/png" href="/cerrado/icono.png">
+<link rel="preload" as="image" href="/cerrado/404-fondo.webp">
 <link rel="preload" as="image" href="/cerrado/404-movil.webp" media="(max-width: 640px)">
 <link rel="preload" as="image" href="/cerrado/404.webp" media="(min-width: 641px)">
 <style>
   :root { color-scheme: dark; --crema: #f3e9e2; --oro: #cda214; --tinta: #1e2021; }
   * { box-sizing: border-box; }
+  html { background: #050b0a; }
   html, body { margin: 0; }
   body {
     min-height: 100vh;
@@ -33,12 +41,17 @@ export const PAGINA_CERRADA = `<!doctype html>
     flex-direction: column;
     color: var(--crema);
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    /* El mismo verde de la tienda (.jungle-bg en globals.css). */
+  }
+  /* La escena desenfocada a pantalla completa, con el verde de la tienda
+     (.jungle-bg en globals.css) encima para que mande la marca. */
+  .fondo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background:
       radial-gradient(120% 90% at 15% 0%, rgba(0, 115, 108, 0.35), transparent 55%),
-      radial-gradient(100% 80% at 90% 20%, rgba(74, 92, 42, 0.4), transparent 60%),
-      radial-gradient(120% 120% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%),
-      linear-gradient(160deg, #06302d 0%, #0a1a17 60%, #050b0a 100%);
+      linear-gradient(160deg, rgba(6, 48, 45, 0.72) 0%, rgba(10, 26, 23, 0.55) 55%, rgba(5, 11, 10, 0.82) 100%),
+      url("/cerrado/404-fondo.webp") center / cover no-repeat;
   }
   header { padding: 14px 18px; }
   .logo {
@@ -52,14 +65,24 @@ export const PAGINA_CERRADA = `<!doctype html>
   }
   .logo img { display: block; width: auto; height: 40px; }
   .logo:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-  main { flex: 1; display: grid; place-items: center; align-content: center; gap: 18px; padding: 8px 16px 36px; }
-  .cartel { margin: 0; width: min(1100px, 100%); }
+  main { flex: 1; display: grid; place-items: center; align-content: center; gap: 14px; padding: 0 0 28px; }
+  .cartel { margin: 0; display: grid; place-items: center; width: 100%; }
+  /* Entera y lo más grande que quepa, con los bordes desvanecidos en el fondo. */
   .cartel img {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
-    border-radius: 20px;
-    box-shadow: 0 30px 90px -30px rgba(0, 200, 170, 0.35), 0 0 0 1px rgba(243, 233, 226, 0.12);
+    max-width: 100%;
+    max-height: calc(100vh - 130px);
+    max-height: calc(100dvh - 130px);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-composite: intersect;
   }
   .nota {
     margin: 0;
@@ -121,6 +144,7 @@ export const PAGINA_CERRADA = `<!doctype html>
 </style>
 </head>
 <body>
+<div class="fondo" aria-hidden="true"></div>
 <header>
   <button class="logo" type="button" id="abrir" aria-label="Babuinos Inc">
     <img src="/cerrado/logo.webp" width="400" height="181" alt="Babuinos Inc">
