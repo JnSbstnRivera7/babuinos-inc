@@ -12,10 +12,15 @@ Casi cada párrafo de la sección de trampas es un error que ya se pagó con hor
 
 ## 0. Estado, en una frase
 
-Tienda en vivo con **24 piezas** repartidas en tres tandas, catálogo en código,
-checkout por WhatsApp y panel `/admin`. Lo último desplegado: el 3-nov, el
-easter egg `/selva`, con Next 16.4.2 y el JS de la tienda en 578 KB (`git log`
-dice el commit).
+**CERRADA AL PÚBLICO desde el 5-dic-2026.** Juan salió de Babuinos (ya les avisó
+a los socios) y deja la tienda como muestra de su trabajo: quien entra ve una
+página verde con "404 Not Found" en CUALQUIER ruta, con estado 404 de verdad.
+El logo de arriba a la izquierda es la puerta: al tocarlo pide la clave, y con
+ella todo funciona como antes (tienda, pocillos, `/selva`, el juego). Ver
+"La tienda cerrada" en la sección 3.
+
+Por dentro sigue igual: **24 piezas** en tres tandas, catálogo en código,
+checkout por WhatsApp y panel `/admin`, con Next 16.4.2.
 
 - 🌐 https://babuinos-inc.vercel.app
 - 💻 https://github.com/JnSbstnRivera7/babuinos-inc
@@ -139,6 +144,27 @@ recortes hechos a mano.
 ---
 
 ## 3. Las trampas, que es lo que de verdad ahorra tiempo
+
+### La tienda cerrada (`src/proxy.ts`)
+
+El candado es el proxy de Next 16 (lo que antes se llamaba middleware): sin la
+cookie `bbn_acceso`, toda ruta (páginas, `/api/*`, sitemap, robots, `sw.js`)
+responde con `PAGINA_CERRADA` (`src/lib/pagina-cerrada.ts`), HTML suelto con
+estado 404, sin el layout de la tienda (que traería el WhatsApp flotante y la
+música). Lo que esa página usa vive en `public/cerrado`.
+
+- **La clave** está en `CREDENCIALES.local.md` y en Vercel como `ACCESO_CLAVE`;
+  la cookie se firma con `ACCESO_SECRETO` (`src/lib/acceso.ts`). Sin alguna de
+  las dos nadie entra (falla cerrado). Cambiar la clave = cambiar la variable
+  en Vercel y volver a desplegar. Cambiar el secreto cierra todas las sesiones.
+- La cookie dura 30 días por aparato; `/salir` cierra en ese aparato.
+- `/brand`, `/video` y `/music` quedan FUERA del candado a propósito: el
+  optimizador de imágenes de Next pide las fotos por dentro y sin la cookie, y
+  con el candado encima la tienda abierta salía sin fotos.
+- La página cerrada borra el service worker y su caché: si no, quien ya había
+  visitado la tienda la seguiría viendo sin conexión.
+- Para reabrirla al público: borrar `src/proxy.ts` (y, si se quiere,
+  `/api/acceso`, `lib/acceso.ts`, `lib/pagina-cerrada.ts` y `public/cerrado`).
 
 ### Verificar SIEMPRE en producción, no en el servidor de desarrollo
 

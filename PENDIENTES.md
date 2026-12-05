@@ -3,8 +3,9 @@
 Checklist accionable. Visión por fases en **[ROADMAP.md](ROADMAP.md)** · hallazgos medidos en
 **[AUDITORIA-UX.md](AUDITORIA-UX.md)**.
 
-Estado: **en vivo** en https://babuinos-inc.vercel.app con las 24 piezas del catálogo (6 básicas,
-8 de Expedición y 10 de Fundadores).
+Estado: **cerrada al público desde el 5-dic-2026** (Juan salió de Babuinos): el público ve un 404 y
+Juan entra con la clave tocando el logo (ver HANDOFF §0 y "La tienda cerrada"). Lo de abajo queda
+como historia: con la tienda cerrada ya no hay nada que vender ni decidir con los socios.
 
 > **Continuar en otro chat:** credenciales (GitHub PAT, Vercel token, Supabase key, admin, WhatsApp)
 > en **`CREDENCIALES.local.md`** (local, no se sube) y en `.env.local`. Para pushear ojo con la cuenta:
