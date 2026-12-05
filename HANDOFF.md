@@ -20,7 +20,9 @@ ella todo funciona como antes (tienda, pocillos, `/selva`, el juego). Ver
 "La tienda cerrada" en la sección 3.
 
 Por dentro sigue igual: **24 piezas** en tres tandas, catálogo en código,
-checkout por WhatsApp y panel `/admin`, con Next 16.4.2.
+checkout por WhatsApp y panel `/admin`, con Next 16.4.6 (5-dic: 0 avisos de
+seguridad en las dependencias de producción; los que quedan son de las
+herramientas de desarrollo, como ESLint).
 
 - 🌐 https://babuinos-inc.vercel.app
 - 💻 https://github.com/JnSbstnRivera7/babuinos-inc
